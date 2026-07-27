@@ -1,0 +1,37 @@
+#include <iostream>
+using namespace std;
+int calculate2Low(int arr[], int n)
+{
+    for(int i=0;i<n-1;i++)
+    {
+        for(int j=i+1;j<n;j++)
+        {
+            if(arr[i]>arr[j])
+            {
+                int temp=arr[i];
+                arr[i]=arr[j];
+                arr[j]=temp;
+            }
+        }
+    }
+    return arr[1];
+}
+int calculate2High(int arr[], int n)
+{
+    return arr[n-2];
+}
+int main()
+{
+    int n;
+    cin>>n;
+
+    int arr[100];
+
+    for(int i=0;i<n;i++)
+    {
+        cin>>arr[i];
+    }
+    cout<<"2nd Lowest: "<<calculate2Low(arr,n)<<endl;
+    cout<<"2nd Highest: "<<calculate2High(arr,n);
+    return 0;
+}
